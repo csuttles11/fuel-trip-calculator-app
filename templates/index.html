@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OnlyFill</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="{{ url_for('static', filename='OnlyLogo.ico') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Raleway"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Gruppo"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <img
+      src="{{ url_for('static', filename='onlyfill.png') }}"
+      alt="Logo"
+      class="logo"
+    />
+
+    <video autoplay muted loop id="bg-video">
+      <source
+        src="{{ url_for('static', filename='video.mp4') }}"
+        type="video/mp4"
+      />
+      Your browser does not support HTML5 video.
+    </video>
+
+    <form method="POST">
+      <input type="number" name="miles" placeholder="Trip Distance" required />
+      <input type="number" name="mpg" placeholder="MPG" required />
+      <input
+        type="number"
+        name="price"
+        placeholder="Price per gallon ($)"
+        required
+        step="any"
+      />
+      <button type="submit">Calculate</button>
+    </form>
+
+    {% if cost is not none %}
+    <p class="results" class="results">Your Cost: ${{ cost }}</p>
+    {% endif %}
+  </body>
+</html>
